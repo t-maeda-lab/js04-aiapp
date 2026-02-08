@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あなたの生活をアメフトで実況＆解説してみた件</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <p class="subtitle">アメリカンフットボール普及推進アプリ</p>
+        <h1>あなたの生活を<br class="sp-only">アメフトで実況＆解説してみた件 🏈</h1>
+        <p class="mini-text">※ヘッドコーチのありがたいお言葉つき</p>
+    </div>
+</header>
+<main>
+    <div id="response">
+        ここに「アメフト実況」が表示されます
+    </div>
+
+    <div id="voice-container" style="display:none; margin: 10px 0;">
+        <select id="voice-select" style="padding: 5px; margin-right: 5px; max-width: 200px;">
+            <option value="">声を読み込み中...</option>
+        </select>
+
+        <button id="speak-btn">🔊 再生</button>
+        <button id="stop-btn" style="background-color: #cc0000;">停止</button>
+    </div>
+
+    <textarea
+        id="user-input"
+        placeholder="日常の出来事を入力してください&#13;&#10;例：ダイエット中なのにケーキを食べちゃった"
+    ></textarea>
+    
+    <ul>
+        <button id="send">KICK OFF !! 🏈</button>
+    </ul>
+</main>
+
+<script type="module" src="js/script.js"></script>
+</body>
+</html>

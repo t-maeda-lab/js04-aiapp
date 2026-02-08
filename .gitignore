@@ -1,0 +1,7 @@
+# APIキーが入っているファイル（絶対にアップしない！）
+js/config.js
+# Macのシステムファイル（ゴミファイル）
+.DS_Store
+
+# Windowsのシステムファイル
+Thumbs.db

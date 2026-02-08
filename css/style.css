@@ -1,0 +1,258 @@
+/* 全体のリセットと基本設定 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background-color: #f4f4f9; /* 芝生っぽくするなら #e8f5e9 ですが、見やすさ優先で薄いグレー */
+    color: #333;
+    line-height: 1.6;
+}
+
+/* -------------------------------------------
+   ヘッダー：NFLスタイル（ネイビー×レッド）
+------------------------------------------- */
+header {
+    background: linear-gradient(135deg, #013369 0%, #002244 100%); /* NFLブルー */
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 5px solid #D50A0A; /* NFLレッドのライン */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+
+.mini-text {
+    font-size: 14px;
+    color: #ffcccc; /* 薄いピンク（赤背景の上で見やすい色） */
+    margin-top: 5px;
+    font-weight: normal;
+}
+
+/* ついでにh1のフォントサイズも少し調整 */
+h1 {
+    font-size: 22px; /* 少し控えめに */
+    margin-top: 5px;
+    text-shadow: 2px 2px 0px #800000;
+}    
+
+}
+
+.subtitle {
+    font-size: 12px;
+    color: #ccc;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: 24px;
+    margin-top: 5px;
+    text-shadow: 2px 2px 0px #D50A0A; /* 文字に赤い影をつけてインパクトを出す */
+}
+
+/* -------------------------------------------
+   メインコンテンツ
+------------------------------------------- */
+main {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* -------------------------------------------
+   実況表示エリア（TVテロップ風）
+------------------------------------------- */
+#response-area {
+    background: white;
+    border: 2px solid #013369;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.score-board-header {
+    background-color: #D50A0A; /* 赤い帯 */
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#response {
+    padding: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #013369; /* 文字は濃い青で見やすく */
+    min-height: 120px;
+}
+
+/* -------------------------------------------
+   音声コントロール
+------------------------------------------- */
+#voice-container {
+    background: #eef2f6;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.voice-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+select#voice-select {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.button-group {
+    display: flex;
+    gap: 5px;
+}
+
+#speak-btn, #stop-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    font-size: 14px;
+}
+
+#speak-btn {
+    background-color: #013369; /* 青 */
+}
+
+#stop-btn {
+    background-color: #555; /* グレー */
+}
+
+/* -------------------------------------------
+   入力エリア
+------------------------------------------- */
+.input-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 15px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    resize: none; /* サイズ変更禁止 */
+    transition: border-color 0.3s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #013369; /* フォーカス時に青くなる */
+}
+
+/* 送信ボタン（キックオフ！） */
+button#send {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 20px; /* 縦幅を大きく */
+    
+    /* アメフトのヘルメットのような光沢ある赤 */
+    background: linear-gradient(to bottom, #ff4d4d, #cc0000); 
+    
+    color: #fff;
+    font-size: 24px; /* 文字をデカく！ */
+    font-weight: 900; /* 超・太字 */
+    letter-spacing: 2px; /* 文字間を広げて迫力を出す */
+    
+    border: none;
+    border-radius: 50px; /* 丸みをつけてボールっぽく */
+    
+    /* 立体感を出すための「影」の重ねがけ */
+    box-shadow: 
+        0 8px 0 #800000, /* 下の厚み（濃い赤） */
+        0 15px 20px rgba(0,0,0,0.3), /* ドロップシャドウ（浮遊感） */
+        inset 0 2px 0 rgba(255,255,255,0.3); /* 上のハイライト（光沢） */
+    
+    cursor: pointer;
+    transition: all 0.1s ease;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* 文字にも影をつける */
+    position: relative;
+    overflow: hidden;
+}
+
+/* ホバー時（マウスを乗せた時） */
+button#send:hover {
+    background: linear-gradient(to bottom, #ff6666, #d50000); /* 少し明るく */
+    transform: translateY(-2px); /* 少し浮き上がる */
+}
+
+/* クリック時（押した時）の沈み込みアニメーション */
+button#send:active {
+    transform: translateY(6px); /* グッと沈む */
+    box-shadow: 
+        0 2px 0 #800000, /* 厚みが減る */
+        0 4px 6px rgba(0,0,0,0.2); /* 影も小さくなる */
+}
+
+/* 光るエフェクト（キラッとさせる） */
+button#send::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+    transform: rotate(30deg);
+    animation: shine 3s infinite; /* 3秒ごとにキラッと光る */
+    pointer-events: none;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) rotate(30deg); }
+    20% { transform: translateX(100%) rotate(30deg); }
+    100% { transform: translateX(100%) rotate(30deg); }
+}
+
+/* スマホ用調整 */
+@media (max-width: 480px) {
+    h1 { font-size: 20px; }
+    .sp-only { display: block; } /* スマホだけ改行 */
+}
+@media (min-width: 481px) {
+    .sp-only { display: none; }
+}
+/* ヘッドコーチのコメントを目立たせる */
+.coach-box {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f8f9fa; /* 薄いグレー */
+    border-left: 5px solid #013369; /* NFLブルーのライン */
+    border-radius: 4px;
+    font-size: 0.95em;
+    color: #333;
+    line-height: 1.8; /* 読みやすく行間を広げる */
+}
+
+.coach-box b {
+    color: #D50A0A; /* タイトルは赤 */
+    font-size: 1.1em;
+    display: block;
+    margin-bottom: 5px;
+}
